@@ -636,6 +636,7 @@ void IGameController::Snap(int SnappingClient)
 		GAMEINFOFLAG_RACE;
 	GameInfoEx.m_Flags2 = GAMEINFOFLAG2_HUD_DDRACE |
 			      GAMEINFOFLAG2_DDRACE_TEAM |
+			      GAMEINFOFLAG2_ALLOW_X_SKINS |
 			      GAMEINFOFLAG2_PREDICT_EVENTS;
 	if(g_Config.m_SvNoWeakHook)
 		GameInfoEx.m_Flags2 |= GAMEINFOFLAG2_NO_WEAK_HOOK;

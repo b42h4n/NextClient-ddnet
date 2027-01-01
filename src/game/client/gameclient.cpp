@@ -1849,8 +1849,7 @@ void CGameClient::OnNewSnapshot(bool DummySwapped)
 					}
 
 					IntsToStr(pInfo->m_aSkin, std::size(pInfo->m_aSkin), pClient->m_aSkinName, std::size(pClient->m_aSkinName));
-					if(!CSkin::IsValidName(pClient->m_aSkinName) ||
-						(!m_GameInfo.m_AllowXSkins && CSkins::IsSpecialSkin(pClient->m_aSkinName)))
+					if(!CSkin::IsValidName(pClient->m_aSkinName))
 					{
 						str_copy(pClient->m_aSkinName, "default");
 					}
