@@ -1,25 +1,17 @@
-[![DDraceNetwork](docs/assets/TClient_Logo_Horizontal.svg)](https://tclient.app) 
+![DDraceNetwork](docs/assets/NextClient_Logo.png)
 
 [![Build status](https://github.com/TaterClient/TClient/workflows/Build/badge.svg)](https://github.com/TaterClient/TClient/actions/workflows/build.yml)
 
-### Taters custom ddnet client with some modifications
+### LLBT's custom rclient-ddnet client with some modifications
 
 Not guaranteed to be bug free, but I will try to fix them.
 
 If ddnet devs are reading this and want to steal my changes please feel free.
 
-Thanks to tela for the logo design, and solly for svg <3
-
-### Links
-
-[Discord](https://discord.gg/BgPSapKRkZ)
-[Website](https://tclient.app)
-
 ### Installation
 
-* Download the latest [release](https://github.com/sjrc6/TaterClient-ddnet/releases)
-* Download a [nightly (dev/unstable) build](https://github.com/sjrc6/TaterClient-ddnet/actions/workflows/fast-build.yml?query=branch%3Amaster)
-* [Clone](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) this repo and build using the [guide from DDNet](https://github.com/ddnet/ddnet?tab=readme-ov-file#cloning)
+* Download the latest [release](https://github.com/b42h4n/NextClient-ddnet/releases)
+* [Build from source](https://github.com/ddnet/ddnet?tab=readme-ov-file#cloning)
 
 ### Translation
 
@@ -47,7 +39,7 @@ You can then set `tc_translate_backend libretranslate`, the port is automaticall
 
 ### Scripting
 
-TClient supports the [ChaiScript](https://chaiscript.com/) language for simple tasks
+NextClient supports the [ChaiScript](https://chaiscript.com/) language for simple tasks
 
 Add scripts to your config dir then run them with `chai [scriptname] [args]`
 
