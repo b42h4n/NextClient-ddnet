@@ -11,7 +11,118 @@ If ddnet devs are reading this and want to steal my changes please feel free.
 ### Installation
 
 * Download the latest [release](https://github.com/b42h4n/NextClient-ddnet/releases)
-* [Build from source](https://github.com/ddnet/ddnet?tab=readme-ov-file#cloning)
+
+### Building from source
+
+## Cloning
+
+First of all, u need to clone this repo
+
+To clone this repository with external libraries and no history (~700 MiB):
+
+```sh
+git clone --depth 1 --recursive --shallow-submodules https://github.com/ddnet/ddnet
+```
+
+To clone this repository when you have the necessary libraries on your system already with no history (~150 MiB):
+
+```sh
+git clone --depth 1 https://github.com/ddnet/ddnet
+```
+
+To clone this repository with external libraries and full history (~1 GiB):
+
+```sh
+git clone --recursive https://github.com/ddnet/ddnet
+```
+
+To clone this repository when you have the necessary libraries on your system already with full history (~450 MiB):
+
+```sh
+git clone https://github.com/ddnet/ddnet
+```
+
+To clone this repository since we moved the libraries to https://github.com/ddnet/ddnet-libs with history (~250 MiB):
+
+```sh
+git clone --shallow-exclude=included-libs https://github.com/ddnet/ddnet
+```
+
+To clone the libraries if you have previously cloned DDNet without them, or if you require the ddnet-libs history instead of a shallow clone:
+
+```sh
+git submodule update --init --recursive
+```
+
+## Dependencies on Linux / macOS
+
+You can install the required libraries on your system, `touch CMakeLists.txt` and CMake will use the system-wide libraries by default. You can install all required dependencies and CMake on Debian or Ubuntu like this:
+
+```sh
+sudo apt install build-essential cargo cmake git glslang-tools google-mock libavcodec-extra libavdevice-dev libavfilter-dev libavformat-dev libavutil-dev libcurl4-openssl-dev libfreetype6-dev libglew-dev libnotify-dev libogg-dev libopus-dev libopusfile-dev libpng-dev libsdl2-dev libsqlite3-dev libssl-dev libvulkan-dev libwavpack-dev libx264-dev ninja-build python3 rustc spirv-tools
+```
+If your distribution doesn't ship with a `rustc` that is new enough, you can use `rustup` which automatically provides `rustc` 1.85.0 and above (this command removes `rustc` and reinstalls it as part of `rustup`.):
+```sh
+sudo apt install rustup
+```
+
+In case the `rustc` dependency doesn't have the required version for any reason:
+```sh
+sudo apt install rustup-1.85
+```
+
+On older distributions like Ubuntu 18.04 don't install `google-mock`, but instead set `-DDOWNLOAD_GTEST=ON` when building to get a more recent gtest/gmock version.
+
+On older distributions `rustc` version might be too old, to get an up-to-date Rust compiler you can use [rustup](https://rustup.rs/) with stable channel instead or try the `rustc-mozilla` package.
+
+Or on CentOS, RedHat and AlmaLinux like this:
+
+```sh
+sudo yum install cargo cmake ffmpeg-devel freetype-devel gcc gcc-c++ git glew-devel glslang gmock-devel gtest-devel libcurl-devel libnotify-devel libogg-devel libpng-devel libx264-devel ninja-build openssl-devel opus-devel opusfile-devel python3 rust SDL2-devel spirv-tools sqlite-devel vulkan-devel wavpack-devel
+```
+
+Or on Fedora like this:
+
+```sh
+sudo dnf install cargo cmake ffmpeg-devel freetype-devel gcc gcc-c++ git glew-devel glslang gmock-devel gtest-devel libcurl-devel libnotify-devel libogg-devel libpng-devel make ninja-build openssl-devel opus-devel opusfile-devel python SDL2-devel spirv-tools sqlite-devel vulkan-devel wavpack-devel x264-devel
+```
+
+Or on Arch Linux like this:
+
+```sh
+sudo pacman -S --needed base-devel cmake curl ffmpeg freetype2 git glew glslang gmock libnotify libpng ninja opusfile python rust sdl2 spirv-tools sqlite vulkan-headers vulkan-icd-loader wavpack x264
+```
+
+Or on Gentoo like this:
+
+```sh
+emerge --ask dev-build/ninja dev-db/sqlite dev-lang/rust-bin dev-libs/glib dev-libs/openssl dev-util/glslang dev-util/spirv-headers dev-util/spirv-tools media-libs/freetype media-libs/glew media-libs/libglvnd media-libs/libogg media-libs/libpng media-libs/libsdl2 media-libs/libsdl2[vulkan] media-libs/opus media-libs/opusfile media-libs/pnglite media-libs/vulkan-loader[layers] media-sound/wavpack media-video/ffmpeg net-misc/curl x11-libs/gdk-pixbuf x11-libs/libnotify
+```
+
+Or on Void Linux like this:
+
+```sh
+sudo xbps-install -S base-devel cargo cmake ffmpeg6-devel freetype-devel git glew-devel glslang gtest-devel libcurl-devel libnotify-devel libogg-devel libpng-devel ninja openssl-devel opus-devel opusfile-devel sqlite-devel SPIRV-Tools-devel vulkan-loader wavpack-devel x264-devel SDL2-devel
+```
+
+On macOS you can use [homebrew](https://brew.sh/) to install build dependencies like this:
+
+```sh
+brew install cmake ffmpeg freetype glew glslang googletest libpng molten-vk ninja opusfile rust SDL2 spirv-tools vulkan-headers wavpack x264
+```
+
+If you don't want to use the system libraries, you can pass the `-DPREFER_BUNDLED_LIBS=ON` parameter to cmake.
+
+DDNet requires additional libraries, some of which are bundled for the most common platforms (Windows, Mac, Linux, all x86 and x86\_64) for convenience and the official builds. The bundled libraries for official builds are now in the ddnet-libs submodule. Note that when you build and develop locally, you should ideally use your system's package manager to install the dependencies, instead of relying on ddnet-libs submodule, which does not contain all dependencies anyway (e.g. openssl, vulkan). See the previous section for how to get the dependencies. Alternatively see our [Building Guide](docs/BUILDING.md) for how to disable some features and their dependencies (for example, `-DVULKAN=OFF` won't require Vulkan).
+
+## Building on Linux and macOS
+
+To compile DDNet yourself, execute the following commands in the source root:
+
+```sh
+cmake -Bbuild -GNinja
+cmake --build build
+```
 
 ### Translation
 
