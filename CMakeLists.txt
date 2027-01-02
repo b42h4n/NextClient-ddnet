@@ -1876,6 +1876,7 @@ set(EXPECTED_DATA
   menuimages/local_server.png
   menuimages/play_game.png
   menuimages/settings.png
+  nextclient/gui_logo.png
   particles.png
   race_flag.png
   rclient/audio/nonactive_wakeup.wv
