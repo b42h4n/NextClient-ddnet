@@ -2741,3 +2741,15 @@ Show [Cheater] prefix for detected BestClient users
 
 Skin used for frozen tees instead of x_ninja
 == Скин замороженных ти вместо x_ninja
+
+Weather:
+== Погода:
+
+None
+== Нет
+
+Snow
+== Снег
+
+Rain
+== Дождь

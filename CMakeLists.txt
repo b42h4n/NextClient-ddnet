@@ -3054,6 +3054,8 @@ if(CLIENT)
     components/touch_controls.h
     components/voting.cpp
     components/voting.h
+    components/weather.cpp
+    components/weather.h
     gameclient.cpp
     gameclient.h
     laser_data.cpp

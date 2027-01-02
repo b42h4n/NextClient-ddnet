@@ -49,6 +49,23 @@ void CMenus::RenderSettingsNextClient(CUIRect MainView)
 	static CLineInput s_NcFrozenTeeSkin(g_Config.m_NcFrozenTeeSkin, sizeof(g_Config.m_NcFrozenTeeSkin));
 	s_NcFrozenTeeSkin.SetEmptyText("x_ninja");
 	Ui()->DoEditBox(&s_NcFrozenTeeSkin, &SkinBox, 12.0f);
+
+	CUIRect WeatherLabel, WeatherBox;
+	MainView.HSplitTop(24.0f, &WeatherLabel, &MainView);
+	Ui()->DoLabel(&WeatherLabel, Localize("Weather:"), 14.0f, TEXTALIGN_ML);
+	MainView.HSplitTop(24.0f, &WeatherBox, &MainView);
+	static const char *s_apWeatherNames[] = {Localize("None"), Localize("Snow"), Localize("Rain")};
+	static CUi::SDropDownState s_WeatherDropDownState;
+	static CScrollRegion s_WeatherDropDownScrollRegion;
+	s_WeatherDropDownState.m_SelectionPopupContext.m_pScrollRegion = &s_WeatherDropDownScrollRegion;
+	const int WeatherNew = Ui()->DoDropDown(
+		&WeatherBox,
+		g_Config.m_NcWeather,
+		s_apWeatherNames,
+		std::size(s_apWeatherNames),
+		s_WeatherDropDownState);
+	if(WeatherNew != g_Config.m_NcWeather)
+		g_Config.m_NcWeather = WeatherNew;
 }
 
 void CMenus::RenderSettings(CUIRect MainView)

@@ -103,6 +103,7 @@
 #include "components/tclient/warlist.h"
 #include "components/touch_controls.h"
 #include "components/voting.h"
+#include "components/weather.h"
 
 #include <memory>
 #include <vector>
@@ -241,6 +242,7 @@ public:
 	// RClient
 	CRClient m_RClient;
 	CChatBubbles m_ChatBubbles;
+	CWeather m_Weather;
 	CEdgeHelper m_EdgeHelper;
 	CNotifyOnMove m_NotifyOnMove;
 	CAdminPanel m_RcAdminPanel;
