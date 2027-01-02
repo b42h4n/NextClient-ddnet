@@ -648,6 +648,16 @@ protected:
 		int m_Selection;
 	};
 
+	class CPopupCustomSkyContext
+	{
+	public:
+		std::vector<CMapListItem> m_vSkies;
+		CMenus *m_pMenus;
+		int m_Selection = -1;
+		void SkyListPopulate();
+		static int SkyListFetchCallback(const char *pName, int IsDir, int StorageType, void *pUser);
+	};
+
 	static bool CompareFilenameAscending(const CMapListItem Lhs, const CMapListItem Rhs)
 	{
 		if(str_comp(Rhs.m_aFilename, "..") == 0)
@@ -660,6 +670,7 @@ protected:
 	}
 
 	static CUi::EPopupMenuFunctionResult PopupMapPicker(void *pContext, CUIRect View, bool Active);
+	static CUi::EPopupMenuFunctionResult PopupCustomSkyPicker(void *pContext, CUIRect View, bool Active);
 
 	void SetNeedSendInfo();
 	void UpdateColors();

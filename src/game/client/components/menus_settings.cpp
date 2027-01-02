@@ -6,6 +6,13 @@
 #include <base/math.h>
 #include <base/str.h>
 
+#include <base/io.h>
+
+#include "nc_file_dialog.h"
+
+#include <chrono>
+#include <future>
+
 #include <engine/graphics.h>
 #include <engine/shared/config.h>
 
@@ -13,6 +20,12 @@
 #include <game/client/gameclient.h>
 #include <game/client/ui.h>
 #include <game/localization.h>
+#include <game/client/ui_listbox.h>
+
+#include <algorithm>
+#include <cstring>
+#include <string>
+#include <vector>
 
 void CMenus::SetNeedSendInfo()
 {
@@ -66,6 +79,160 @@ void CMenus::RenderSettingsNextClient(CUIRect MainView)
 		s_WeatherDropDownState);
 	if(WeatherNew != g_Config.m_NcWeather)
 		g_Config.m_NcWeather = WeatherNew;
+
+	CUIRect SkyLabel, SkyRow, SkyBox, SkyUpload;
+	MainView.HSplitTop(24.0f, &SkyLabel, &MainView);
+	Ui()->DoLabel(&SkyLabel, Localize("Кастом небо(Только PNG)"), 14.0f, TEXTALIGN_ML);
+	MainView.HSplitTop(24.0f, &SkyRow, &MainView);
+	SkyRow.VSplitRight(100.0f, &SkyBox, &SkyUpload);
+	SkyUpload.VSplitLeft(5.0f, nullptr, &SkyUpload);
+
+	static std::vector<std::string> s_vSkyNames;
+	static std::vector<const char *> s_vpSkyNames;
+	s_vSkyNames.clear();
+	s_vpSkyNames.clear();
+	s_vSkyNames.emplace_back(Localize("нет"));
+
+	struct SSkyScanData
+	{
+		std::vector<std::string> *m_pNames;
+	};
+	static SSkyScanData s_SkyScanData;
+	s_SkyScanData.m_pNames = &s_vSkyNames;
+	auto SkyScan = [](const char *pName, int IsDir, int DirType, void *pUser) -> int {
+		if(IsDir)
+			return 0;
+		const char *pExtension = str_endswith(pName, ".png");
+		if(!pExtension)
+			return 0;
+		SSkyScanData *pData = static_cast<SSkyScanData *>(pUser);
+		pData->m_pNames->emplace_back(pName);
+		return 0;
+	};
+	Storage()->ListDirectory(IStorage::TYPE_ALL, "custom_sky", SkyScan, &s_SkyScanData);
+	std::sort(s_vSkyNames.begin() + 1, s_vSkyNames.end());
+	s_vpSkyNames.reserve(s_vSkyNames.size());
+	for(const std::string &Name : s_vSkyNames)
+		s_vpSkyNames.push_back(Name.c_str());
+
+	int SkySelection = 0;
+	if(g_Config.m_NcCustomSky[0] != '\0')
+	{
+		for(size_t i = 1; i < s_vSkyNames.size(); i++)
+		{
+			if(str_comp(s_vSkyNames[i].c_str(), g_Config.m_NcCustomSky) == 0)
+			{
+				SkySelection = (int)i;
+				break;
+			}
+		}
+	}
+	if(SkySelection >= (int)s_vpSkyNames.size())
+		SkySelection = 0;
+
+	static CUi::SDropDownState s_SkyDropDownState;
+	static CScrollRegion s_SkyDropDownScrollRegion;
+	s_SkyDropDownState.m_SelectionPopupContext.m_pScrollRegion = &s_SkyDropDownScrollRegion;
+	const int SkyNew = Ui()->DoDropDown(
+		&SkyBox,
+		SkySelection,
+		s_vpSkyNames.data(),
+		(int)s_vpSkyNames.size(),
+		s_SkyDropDownState);
+	if(SkyNew != SkySelection && SkyNew >= 0 && SkyNew < (int)s_vSkyNames.size())
+{
+	if(SkyNew == 0)
+		g_Config.m_NcCustomSky[0] = '\0';
+	else
+		str_copy(g_Config.m_NcCustomSky, s_vSkyNames[SkyNew].c_str());
+	GameClient()->m_Background.LoadCustomSky();
+}
+	static CButtonContainer s_SkyUploadButton;
+	
+	static std::future<std::string> s_SkyDialog;
+
+	if(DoButton_Menu(&s_SkyUploadButton, Localize("Загрузить..."), 0, &SkyUpload) && !s_SkyDialog.valid())
+		s_SkyDialog = std::async(std::launch::async, NcOpenPngDialog);
+
+	if(s_SkyDialog.valid() && s_SkyDialog.wait_for(std::chrono::seconds(0)) == std::future_status::ready)
+	{
+		const std::string Path = s_SkyDialog.get();
+		const size_t Slash = Path.find_last_of("/\\");
+		const std::string Name = Slash == std::string::npos ? Path : Path.substr(Slash + 1);
+
+		IOHANDLE Source = Path.empty() ? nullptr : io_open(Path.c_str(), IOFLAG_READ);
+		if(Source && Name.size() < sizeof(g_Config.m_NcCustomSky))
+		{
+			// сначала читаем целиком: файл может уже лежать в custom_sky
+			std::vector<char> vData;
+			char aChunk[4096];
+			unsigned Read;
+			while((Read = io_read(Source, aChunk, sizeof(aChunk))) > 0)
+				vData.insert(vData.end(), aChunk, aChunk + Read);
+
+			Storage()->CreateFolder("custom_sky", IStorage::TYPE_SAVE);
+			char aDest[IO_MAX_PATH_LENGTH];
+			str_format(aDest, sizeof(aDest), "custom_sky/%s", Name.c_str());
+			IOHANDLE Dest = Storage()->OpenFile(aDest, IOFLAG_WRITE, IStorage::TYPE_SAVE);
+			if(Dest)
+			{
+				io_write(Dest, vData.data(), vData.size());
+				io_close(Dest);
+				str_copy(g_Config.m_NcCustomSky, Name.c_str());
+				GameClient()->m_Background.LoadCustomSky();
+			}
+		}
+		if(Source)
+			io_close(Source);
+	}
+}
+
+void CMenus::CPopupCustomSkyContext::SkyListPopulate()
+{
+	m_vSkies.clear();
+	m_pMenus->Storage()->ListDirectory(IStorage::TYPE_ALL, "custom_sky", SkyListFetchCallback, this);
+	std::sort(m_vSkies.begin(), m_vSkies.end(), [](const CMapListItem &Lhs, const CMapListItem &Rhs) {
+		return str_comp_filenames(Lhs.m_aFilename, Rhs.m_aFilename) < 0;
+	});
+}
+
+int CMenus::CPopupCustomSkyContext::SkyListFetchCallback(const char *pName, int IsDir, int StorageType, void *pUser)
+{
+	CPopupCustomSkyContext *pContext = static_cast<CPopupCustomSkyContext *>(pUser);
+	if(IsDir || !str_endswith(pName, ".png"))
+		return 0;
+	CMapListItem Sky;
+	str_copy(Sky.m_aFilename, pName);
+	Sky.m_IsDirectory = false;
+	pContext->m_vSkies.push_back(Sky);
+	return 0;
+}
+
+CUi::EPopupMenuFunctionResult CMenus::PopupCustomSkyPicker(void *pContext, CUIRect View, bool Active)
+{
+	CPopupCustomSkyContext *pPopupContext = static_cast<CPopupCustomSkyContext *>(pContext);
+
+	static CListBox s_ListBox;
+	s_ListBox.SetActive(Active);
+	s_ListBox.DoStart(20.0f, pPopupContext->m_vSkies.size(), 1, 3, -1, &View, false);
+
+	for(size_t i = 0; i < pPopupContext->m_vSkies.size(); i++)
+	{
+		const CListboxItem Item = s_ListBox.DoNextItem(&pPopupContext->m_vSkies[i], (int)i == pPopupContext->m_Selection);
+		if(!Item.m_Visible)
+			continue;
+		pPopupContext->m_pMenus->Ui()->DoLabel(&Item.m_Rect, pPopupContext->m_vSkies[i].m_aFilename, 12.0f, TEXTALIGN_ML);
+	}
+
+	const int NewSelected = s_ListBox.DoEnd();
+	pPopupContext->m_Selection = NewSelected >= 0 ? NewSelected : -1;
+	if(s_ListBox.WasItemSelected() || s_ListBox.WasItemActivated())
+	{
+		str_copy(g_Config.m_NcCustomSky, pPopupContext->m_vSkies[pPopupContext->m_Selection].m_aFilename);
+		pPopupContext->m_pMenus->GameClient()->m_Background.LoadCustomSky();
+		return CUi::POPUP_CLOSE_CURRENT;
+	}
+	return CUi::POPUP_KEEP_OPEN;
 }
 
 void CMenus::RenderSettings(CUIRect MainView)

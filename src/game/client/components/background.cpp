@@ -20,6 +20,7 @@ CBackground::CBackground(ERenderType MapType, bool OnlineOnly) :
 	m_pBackgroundImages = m_pImages;
 	m_Loaded = false;
 	m_aMapName[0] = '\0';
+	m_aCustomSkyName[0] = '\0';
 }
 
 CBackground::~CBackground()
@@ -36,6 +37,21 @@ void CBackground::OnInit()
 	m_pImages->OnInterfacesInit(GameClient());
 	if(g_Config.m_ClBackgroundEntities[0] != '\0' && str_comp(g_Config.m_ClBackgroundEntities, CURRENT_MAP))
 		LoadBackground();
+	LoadCustomSky();
+}
+
+void CBackground::LoadCustomSky()
+{
+	str_copy(m_aCustomSkyName, g_Config.m_NcCustomSky);
+	if(m_aCustomSkyName[0] == '\0')
+	{
+		m_CustomSkyTexture = IGraphics::CTextureHandle();
+		return;
+	}
+
+	char aPath[IO_MAX_PATH_LENGTH];
+	str_format(aPath, sizeof(aPath), "custom_sky/%s", m_aCustomSkyName);
+	m_CustomSkyTexture = Graphics()->LoadTexture(aPath, IStorage::TYPE_ALL);
 }
 
 void CBackground::LoadBackground()
@@ -93,14 +109,28 @@ void CBackground::OnMapLoad()
 
 void CBackground::OnRender()
 {
-	if(!m_Loaded)
-		return;
-
 	if(Client()->State() != IClient::STATE_ONLINE && Client()->State() != IClient::STATE_DEMOPLAYBACK)
 		return;
 
 	if(g_Config.m_ClOverlayEntities != 100)
 		return;
 
-	CMapLayers::OnRender();
+	if(str_comp(m_aCustomSkyName, g_Config.m_NcCustomSky) != 0)
+		LoadCustomSky();
+
+	// небо рисуется и без фоновой карты
+	if(m_CustomSkyTexture.IsValid() && !m_CustomSkyTexture.IsNullTexture())
+	{
+		Ui()->MapScreen();
+		const CUIRect *pScreen = Ui()->Screen();
+		Graphics()->TextureSet(m_CustomSkyTexture);
+		Graphics()->QuadsBegin();
+		Graphics()->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
+		const IGraphics::CQuadItem Quad(pScreen->x, pScreen->y, pScreen->w, pScreen->h);
+		Graphics()->QuadsDrawTL(&Quad, 1);
+		Graphics()->QuadsEnd();
+	}
+
+	if(m_Loaded)
+		CMapLayers::OnRender();
 }

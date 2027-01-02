@@ -4,6 +4,7 @@
 #include <engine/map.h>
 
 #include <game/client/components/maplayers.h>
+#include <engine/graphics.h>
 
 #include <cstdint>
 #include <memory>
@@ -24,6 +25,8 @@ protected:
 	std::unique_ptr<IMap> m_pBackgroundMap;
 	CLayers *m_pBackgroundLayers;
 	CMapImages *m_pBackgroundImages;
+	IGraphics::CTextureHandle m_CustomSkyTexture;
+	char m_aCustomSkyName[IO_MAX_PATH_LENGTH];
 
 public:
 	CBackground(ERenderType MapType = ERenderType::RENDERTYPE_BACKGROUND_FORCE, bool OnlineOnly = true);
@@ -35,6 +38,7 @@ public:
 	void OnRender() override;
 
 	void LoadBackground();
+	void LoadCustomSky();
 	const char *MapName() const { return m_aMapName; }
 };
 
