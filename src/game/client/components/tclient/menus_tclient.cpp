@@ -2618,8 +2618,8 @@ void CMenus::RenderSettingsTClientConfigs(CUIRect MainView)
 		TopCol2.VSplitLeft(BoxSize, &TopCol1, &TopCol2);
 		if(DoButton_CheckBox(&g_Config.m_RcUiShowRClient, Localize("RClient"), g_Config.m_RcUiShowRClient, &TopCol1))
 			g_Config.m_RcUiShowRClient ^= 1;
-		if(DoButton_CheckBox(&g_Config.m_TcUiCompactList, Localize("Compact List"), g_Config.m_TcUiCompactList, &TopCol2))
-			g_Config.m_TcUiCompactList ^= 1;
+		if(DoButton_CheckBox(&g_Config.m_NcUiShowNextClient, Localize("NextClient"), g_Config.m_NcUiShowNextClient, &TopCol2))
+			g_Config.m_NcUiShowNextClient ^= 1;
 	}
 
 	const float SearchLabelW = 60.0f;
@@ -2636,7 +2636,7 @@ void CMenus::RenderSettingsTClientConfigs(CUIRect MainView)
 		Ui()->DoLabel(&SearchLabel, Localize("Search"), FontSize, TEXTALIGN_ML);
 		Ui()->DoClearableEditBox(&s_SearchInput, &SearchEdit, EditBoxFontSize);
 
-		CUIRect RightCol1, RightCol2;
+		CUIRect RightCol1, RightCol2, RightCol3;
 		const float RightInset2 = 24.0f;
 		RightHalf.VSplitLeft(RightInset2, nullptr, &RightHalf);
 		const float BoxSize = (RightHalf.w - MarginExtraSmall * 2.0f) / 3.0f;
@@ -2644,7 +2644,9 @@ void CMenus::RenderSettingsTClientConfigs(CUIRect MainView)
 		if(DoButton_CheckBox(&g_Config.m_TcUiShowDDNet, Localize("DDNet"), g_Config.m_TcUiShowDDNet, &RightCol1))
 			g_Config.m_TcUiShowDDNet ^= 1;
 		RightCol2.VSplitLeft(MarginExtraSmall, nullptr, &RightCol2);
-		RightCol2.VSplitLeft(BoxSize, nullptr, &RightCol2);
+		RightCol2.VSplitLeft(BoxSize, &RightCol3, &RightCol2);
+		if(DoButton_CheckBox(&g_Config.m_TcUiCompactList, Localize("Compact List"), g_Config.m_TcUiCompactList, &RightCol3))
+			g_Config.m_TcUiCompactList ^= 1;
 		if(DoButton_CheckBox(&g_Config.m_TcUiOnlyModified, Localize("Only modified"), g_Config.m_TcUiOnlyModified, &RightCol2))
 			g_Config.m_TcUiOnlyModified ^= 1;
 	}
@@ -2671,7 +2673,8 @@ void CMenus::RenderSettingsTClientConfigs(CUIRect MainView)
 			return g_Config.m_TcUiShowTClient != 0;
 		if(Domain == ConfigDomain::RCLIENT)
 			return g_Config.m_RcUiShowRClient != 0;
-		// only show DDNet and TClient domains
+		if(Domain == ConfigDomain::NEXTCLIENT)
+			return g_Config.m_NcUiShowNextClient != 0;
 		return false;
 	};
 
@@ -2742,6 +2745,7 @@ void CMenus::RenderSettingsTClientConfigs(CUIRect MainView)
 		case ConfigDomain::DDNET: return "DDNet";
 		case ConfigDomain::TCLIENT: return "TClient";
 		case ConfigDomain::RCLIENT: return "RClient";
+		case ConfigDomain::NEXTCLIENT: return "NextClient";
 		default: return "Other";
 		}
 	};

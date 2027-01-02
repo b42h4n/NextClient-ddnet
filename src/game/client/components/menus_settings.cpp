@@ -70,9 +70,8 @@ void CMenus::RenderSettings(CUIRect MainView)
 		Localize("Assets"),
 		TCLocalize("TClient"),
 		Localize("RClient"),
-		Localize("Profiles"),
-		Localize("Configs"),
-		Localize("NextClient")};
+		Localize("NextClient"),
+		Localize("Configs")};
 
 	static CButtonContainer s_aTabButtons[SETTINGS_LENGTH];
 
@@ -146,11 +145,6 @@ void CMenus::RenderSettings(CUIRect MainView)
 	{
 		GameClient()->m_MenuBackground.ChangePosition(CMenuBackground::POS_SETTINGS_GENERAL);
 		RenderSettingsRClient(MainView);
-	}
-	else if(g_Config.m_UiSettingsPage == SETTINGS_PROFILES) // TClient
-	{
-		GameClient()->m_MenuBackground.ChangePosition(CMenuBackground::POS_SETTINGS_PLAYER);
-		RenderSettingsTClientProfiles(MainView);
 	}
 	else if(g_Config.m_UiSettingsPage == SETTINGS_CONFIGS) // TClient
 	{
