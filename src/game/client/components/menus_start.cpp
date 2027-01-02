@@ -42,7 +42,7 @@ void CMenusStart::RenderStartMenu(CUIRect MainView)
 	CUIRect ExtMenu;
 	MainView.VSplitLeft(30.0f, nullptr, &ExtMenu);
 	ExtMenu.VSplitLeft(100.0f, &ExtMenu, nullptr);
-	ExtMenu.HSplitTop(500.0f, nullptr, &ExtMenu);
+	ExtMenu.HSplitBottom(25.0f, &ExtMenu, nullptr);
 
 	ExtMenu.HSplitBottom(20.0f, &ExtMenu, &Button);
 	static CButtonContainer s_DiscordButton;
@@ -83,8 +83,7 @@ void CMenusStart::RenderStartMenu(CUIRect MainView)
 
 	CUIRect Menu;
 	MainView.VMargin(VMargin, &Menu);
-	Menu.HSplitTop(500.0f, nullptr, &Menu);
-	Menu.HSplitBottom(25.0f, &Menu, nullptr);
+	Menu.HSplitBottom(50.0f, &Menu, nullptr);
 
 	Menu.HSplitBottom(40.0f, &Menu, &Button);
 	static CButtonContainer s_QuitButton;
@@ -101,7 +100,7 @@ void CMenusStart::RenderStartMenu(CUIRect MainView)
 		}
 	}
 
-	Menu.HSplitBottom(100.0f, &Menu, nullptr);
+	Menu.HSplitBottom(25.0f, &Menu, nullptr);
 	Menu.HSplitBottom(40.0f, &Menu, &Button);
 	static CButtonContainer s_SettingsButton;
 	if(GameClient()->m_Menus.DoButton_Menu(&s_SettingsButton, Localize("Settings"), 0, &Button, BUTTONFLAG_LEFT, g_Config.m_ClShowStartMenuImages ? "settings" : nullptr, IGraphics::CORNER_ALL, Rounding, 0.5f, ColorRGBA(0.0f, 0.0f, 0.0f, 0.25f)) || CheckHotKey(KEY_S))
