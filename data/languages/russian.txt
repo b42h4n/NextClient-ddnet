@@ -2723,3 +2723,21 @@ not bound
 
 Show cursor
 == Показать курсор
+
+NextClient
+== NextClient
+
+Visual
+== Визуальное
+
+Enable [Cheater] prefix for BestClient players
+== Включить префикс [Cheater] для игроков BestClient
+
+Frozen tee skin
+== Скин замороженного ти
+
+Show [Cheater] prefix for detected BestClient users
+== Показывать префикс [Cheater] у обнаруженных игроков BestClient
+
+Skin used for frozen tees instead of x_ninja
+== Скин замороженных ти вместо x_ninja

@@ -2812,7 +2812,7 @@ void CMenus::RenderSettingsTClientConfigs(CUIRect MainView)
 			Below.HSplitTop(2.0f, nullptr, &Below);
 			Help = Below;
 			Help.VSplitLeft(10.0f, nullptr, &Help);
-			Ui()->DoLabel(&Help, pVar->m_pHelp ? pVar->m_pHelp : "", 11.0f, TEXTALIGN_ML);
+			Ui()->DoLabel(&Help, pVar->m_pHelp ? Localize(pVar->m_pHelp) : "", 11.0f, TEXTALIGN_ML);
 		}
 
 		static std::unordered_map<const SConfigVariable *, CButtonContainer> s_ResetBtns;

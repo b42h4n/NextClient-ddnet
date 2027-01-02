@@ -37,7 +37,7 @@ void CMenus::RenderSettingsNextClient(CUIRect MainView)
 	MainView.HSplitTop(24.0f, &Button, &MainView);
 	DoButton_CheckBoxAutoVMarginAndSet(
 		&g_Config.m_NcPrefixBestClient,
-		Localize("Enable [LGBTQ+] prefix for BestClient players"),
+		Localize("Enable [Cheater] prefix for BestClient players"),
 		&g_Config.m_NcPrefixBestClient,
 		&Button,
 		24.0f);
