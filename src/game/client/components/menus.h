@@ -730,6 +730,7 @@ public:
 		SETTINGS_RCLIENT, // RClient
 		SETTINGS_PROFILES, // TClient
 		SETTINGS_CONFIGS, // TClient
+		SETTINGS_NEXTCLIENT,
 		SETTINGS_LENGTH,
 	};
 
@@ -902,6 +903,7 @@ private:
 	void RenderSettingsRClientInfo(CUIRect MainView);
 	void RenderSettingsRClientSpecWheel(CUIRect MainView);
 	void RenderSettingsRClientFavoritesMaps(CUIRect MainView);
+	void RenderSettingsNextClient(CUIRect MainView);
 
 	// TClient
 	const CWarType *m_pRemoveWarType = nullptr;

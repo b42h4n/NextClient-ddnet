@@ -22,6 +22,23 @@ void CMenus::SetNeedSendInfo()
 		m_NeedSendinfo = true;
 }
 
+void CMenus::RenderSettingsNextClient(CUIRect MainView)
+{
+	CUIRect Label, Button;
+
+	MainView.HSplitTop(30.0f, &Label, &MainView);
+	Ui()->DoLabel(&Label, Localize("NextClient"), 20.0f, TEXTALIGN_MC);
+
+	MainView.HSplitTop(20.0f, nullptr, &MainView);
+	MainView.HSplitTop(24.0f, &Button, &MainView);
+	DoButton_CheckBoxAutoVMarginAndSet(
+		&g_Config.m_NcPrefixBestClient,
+		Localize("Enable [LGBTQ+] prefix for BestClient players"),
+		&g_Config.m_NcPrefixBestClient,
+		&Button,
+		24.0f);
+}
+
 void CMenus::RenderSettings(CUIRect MainView)
 {
 	// render background
@@ -54,7 +71,8 @@ void CMenus::RenderSettings(CUIRect MainView)
 		TCLocalize("TClient"),
 		Localize("RClient"),
 		Localize("Profiles"),
-		Localize("Configs")};
+		Localize("Configs"),
+		Localize("NextClient")};
 
 	static CButtonContainer s_aTabButtons[SETTINGS_LENGTH];
 
@@ -138,6 +156,11 @@ void CMenus::RenderSettings(CUIRect MainView)
 	{
 		GameClient()->m_MenuBackground.ChangePosition(CMenuBackground::POS_SETTINGS_CREDITS);
 		RenderSettingsTClientConfigs(MainView);
+	}
+	else if(g_Config.m_UiSettingsPage == SETTINGS_NEXTCLIENT)
+	{
+		GameClient()->m_MenuBackground.ChangePosition(CMenuBackground::POS_SETTINGS_GENERAL);
+		RenderSettingsNextClient(MainView);
 	}
 	else
 	{

@@ -1096,6 +1096,18 @@ void CNamePlates::RenderNamePlateGame(vec2 Position, const CNetObj_PlayerInfo *p
 	str_copy(Data.m_aName, GameClient()->m_aClients[pPlayerInfo->m_ClientId].m_aName);
 	if(g_Config.m_RcMessageFilterMode != 0 && g_Config.m_RcMessageFilterNameplates)
 		str_copy(Data.m_aName, GameClient()->m_RClient.FilterMessage(Data.m_aName));
+	if(g_Config.m_NcPrefixBestClient)
+	{
+		const int CustomClient = ClientData.m_CustomClient;
+		if(CustomClient == CUSTOM_CLIENT_ID_BESTCLIENT ||
+			CustomClient == CUSTOM_CLIENT_ID_BESTCLIENT_FAKE ||
+			CustomClient == CUSTOM_CLIENT_ID_BESTCLIENT_LIGHT)
+		{
+			char aName[std::max((size_t)MAX_NAME_LENGTH, (size_t)protocol7::MAX_NAME_ARRAY_SIZE)];
+			str_copy(aName, Data.m_aName);
+			str_format(Data.m_aName, sizeof(Data.m_aName), "[LGBTQ+] %s", aName);
+		}
+	}
 	Data.m_ShowFriendMark = Data.m_ShowName && g_Config.m_ClNamePlatesFriendMark && GameClient()->m_aClients[pPlayerInfo->m_ClientId].m_Friend;
 	Data.m_ShowClientId = Data.m_ShowName && (g_Config.m_Debug || g_Config.m_ClNamePlatesIds);
 	Data.m_FontSize = 18.0f + 20.0f * g_Config.m_ClNamePlatesSize / 100.0f;

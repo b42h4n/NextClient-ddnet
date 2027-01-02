@@ -869,6 +869,18 @@ void CScoreboard::RenderScoreboard(CUIRect Scoreboard, int Team, int CountStart,
 				{
 					str_copy(aBuf, ClientData.m_aName);
 				}
+				if(g_Config.m_NcPrefixBestClient)
+				{
+					const int CustomClient = ClientData.m_CustomClient;
+					if(CustomClient == CUSTOM_CLIENT_ID_BESTCLIENT ||
+						CustomClient == CUSTOM_CLIENT_ID_BESTCLIENT_FAKE ||
+						CustomClient == CUSTOM_CLIENT_ID_BESTCLIENT_LIGHT)
+					{
+						char aName[MAX_NAME_LENGTH];
+						str_copy(aName, aBuf);
+						str_format(aBuf, sizeof(aBuf), "[LGBTQ+] %s", aName);
+					}
+				}
 				ColorRGBA NameColor = TextColor;
 				if(ClientData.m_AuthLevel)
 				{

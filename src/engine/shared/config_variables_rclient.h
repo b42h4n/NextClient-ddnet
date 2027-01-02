@@ -133,6 +133,9 @@ MACRO_CONFIG_INT(RcCustomClientsInScoreboard, rc_custom_clients_in_scoreboard, 1
 MACRO_CONFIG_INT(RcCustomClientsInNameplatesSize, rc_custom_clients_in_nameplates_size, -5, -50, 100, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Size of client icons")
 MACRO_CONFIG_INT(RcCustomClientsCollectClientTypeBestClient, rc_custom_clients_collect_client_type_best_client, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Fetch bestclient users")
 
+// NextClient
+MACRO_CONFIG_INT(NcPrefixBestClient, nc_prefix_best_client, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Show [LGBTQ+] prefix for detected BestClient users")
+
 // Streamer Mode
 MACRO_CONFIG_INT(RcRconSteamerMode, rc_rcon_streamer_mode, 0, 0, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Hide ddnet from stream when rcon opened")
 
