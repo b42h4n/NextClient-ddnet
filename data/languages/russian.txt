@@ -2730,14 +2730,14 @@ NextClient
 Visual
 == Визуальное
 
-Enable [Cheater] prefix for BestClient players
-== Включить префикс [Cheater] для игроков BestClient
+Enable [LGBTQ+] prefix for BestClient players
+== Включить префикс [LGBTQ+] для игроков BestClient
 
 Frozen tee skin
 == Скин замороженного ти
 
-Show [Cheater] prefix for detected BestClient users
-== Показывать префикс [Cheater] у обнаруженных игроков BestClient
+Show [LGBTQ+] prefix for detected BestClient users
+== Показывать префикс [LGBTQ+] у обнаруженных игроков BestClient
 
 Skin used for frozen tees instead of x_ninja
 == Скин замороженных ти вместо x_ninja
