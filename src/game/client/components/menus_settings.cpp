@@ -30,6 +30,10 @@ void CMenus::RenderSettingsNextClient(CUIRect MainView)
 	Ui()->DoLabel(&Label, Localize("NextClient"), 20.0f, TEXTALIGN_MC);
 
 	MainView.HSplitTop(20.0f, nullptr, &MainView);
+	CUIRect VisualLabel;
+	MainView.HSplitTop(30.0f, &VisualLabel, &MainView);
+	Ui()->DoLabel(&VisualLabel, Localize("Visual"), 20.0f, TEXTALIGN_ML);
+
 	MainView.HSplitTop(24.0f, &Button, &MainView);
 	DoButton_CheckBoxAutoVMarginAndSet(
 		&g_Config.m_NcPrefixBestClient,
@@ -37,6 +41,14 @@ void CMenus::RenderSettingsNextClient(CUIRect MainView)
 		&g_Config.m_NcPrefixBestClient,
 		&Button,
 		24.0f);
+
+	CUIRect SkinLabel, SkinBox;
+	MainView.HSplitTop(24.0f, &SkinLabel, &MainView);
+	Ui()->DoLabel(&SkinLabel, Localize("Frozen tee skin"), 14.0f, TEXTALIGN_ML);
+	MainView.HSplitTop(24.0f, &SkinBox, &MainView);
+	static CLineInput s_NcFrozenTeeSkin(g_Config.m_NcFrozenTeeSkin, sizeof(g_Config.m_NcFrozenTeeSkin));
+	s_NcFrozenTeeSkin.SetEmptyText("x_ninja");
+	Ui()->DoEditBox(&s_NcFrozenTeeSkin, &SkinBox, 12.0f);
 }
 
 void CMenus::RenderSettings(CUIRect MainView)

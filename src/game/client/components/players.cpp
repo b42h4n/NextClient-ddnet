@@ -1304,6 +1304,17 @@ void CPlayers::OnRender()
 			aRenderInfo[i].m_TeeRenderFlags &= ~TEE_NO_WEAPON;
 		}
 
+		char aRequestedSkinName[sizeof(g_Config.m_NcFrozenTeeSkin)];
+		str_copy(aRequestedSkinName, str_skip_whitespaces_const(g_Config.m_NcFrozenTeeSkin));
+		str_utf8_trim_right(aRequestedSkinName);
+
+		const char *pDesiredSkinName = aRequestedSkinName[0] != '\0' &&
+						       GameClient()->m_Skins.FindOrNullptr(aRequestedSkinName) != nullptr ?
+						       aRequestedSkinName :
+						       "x_ninja";
+		if(str_comp(m_aResolvedNinjaTeeSkinName, pDesiredSkinName) != 0)
+			CreateNinjaTeeRenderInfo();
+
 		if((GameClient()->m_aClients[i].m_RenderCur.m_Weapon == WEAPON_NINJA || (Frozen && !GameClient()->m_GameInfo.m_NoSkinChangeForFrozen)) && g_Config.m_ClShowNinja)
 		{
 			// change the skin for the player to the ninja
@@ -1412,7 +1423,16 @@ void CPlayers::CreateNinjaTeeRenderInfo()
 	NinjaTeeRenderInfo.m_Size = 64.0f;
 	CSkinDescriptor NinjaSkinDescriptor;
 	NinjaSkinDescriptor.m_Flags |= CSkinDescriptor::FLAG_SIX;
-	str_copy(NinjaSkinDescriptor.m_aSkinName, "x_ninja");
+
+	char aFrozenSkinName[sizeof(g_Config.m_NcFrozenTeeSkin)];
+	str_copy(aFrozenSkinName, str_skip_whitespaces_const(g_Config.m_NcFrozenTeeSkin));
+	str_utf8_trim_right(aFrozenSkinName);
+
+	if(aFrozenSkinName[0] == '\0' || GameClient()->m_Skins.FindOrNullptr(aFrozenSkinName) == nullptr)
+		str_copy(aFrozenSkinName, "x_ninja");
+
+	str_copy(NinjaSkinDescriptor.m_aSkinName, aFrozenSkinName);
+	str_copy(m_aResolvedNinjaTeeSkinName, aFrozenSkinName);
 	m_pNinjaTeeRenderInfo = GameClient()->CreateManagedTeeRenderInfo(NinjaTeeRenderInfo, NinjaSkinDescriptor);
 }
 

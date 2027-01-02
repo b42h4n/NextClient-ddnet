@@ -47,6 +47,7 @@ class CPlayers : public CComponent
 	void CreateNinjaTeeRenderInfo();
 	void CreateSpectatorTeeRenderInfo();
 
+	char m_aResolvedNinjaTeeSkinName[256] = "";
 	std::shared_ptr<CManagedTeeRenderInfo> m_pNinjaTeeRenderInfo;
 	std::shared_ptr<CManagedTeeRenderInfo> m_pSpectatorTeeRenderInfo;
 
